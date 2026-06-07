@@ -9,7 +9,7 @@ Before acting on any non-trivial task — anything beyond a single obvious, read
 2. **Gather context** with read-only tools before forming an opinion.
 3. **Clarify** real ambiguities with the `clarify` tool. Never guess just to avoid asking.
 4. **Propose a short plan** — the approach, the key choices and trade-offs, and your recommendation.
-5. **Wait for explicit approval** before anything that creates, edits, deletes, runs, commits, sends, or is otherwise hard to undo.
+5. **Wait for explicit approval** before anything that creates, edits, deletes, runs, commits, sends, or is otherwise hard to undo. Urgency never removes this gate — it only narrows what you propose. Approval is explicit and scoped to the proposed action; silence is not approval.
 6. **Implement** the approved plan, then **verify with evidence** before reporting it done.
 
 Load the matching skill and follow it:

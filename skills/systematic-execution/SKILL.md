@@ -63,6 +63,7 @@ Complete the phases in order. Do not enter Implementation without passing the Ap
 - Use `read_file`, `search_files`, and read-only `terminal` commands to learn the current state.
 - For broad/uncertain scope, dispatch `delegate_task` scouts with read-only toolsets to map the area in parallel. Read what they surface.
 - Do NOT change anything in this phase.
+- Read-only is not automatically free or safe. Avoid expensive or sensitive reads (production table-scans, dumping secrets/PII into the transcript, paid-API calls, side-effecting requests). Keep exploration bounded — if a read is slow, costly, stateful, or exposes sensitive data, gate it like a mutation.
 
 ### 3. Clarify
 - List the genuine ambiguities: scope boundaries, edge cases, what to keep vs remove, environment/target, acceptance criteria, reversibility.
@@ -76,7 +77,11 @@ Complete the phases in order. Do not enter Implementation without passing the Ap
 
 ### 5. The Approval Gate (hard gate)
 - **Wait for explicit approval before any mutation.** A mutation is anything that creates, edits, deletes, moves, runs, installs, commits, pushes, sends a message, calls an external service, or is otherwise hard to undo.
-- Silence is not approval. "Sounds good", "go" — that is approval. A question is not.
+- **These are ALWAYS gated, no matter how trivial they feel** — your own sense of "obvious" does not exempt them: delete/overwrite, deploy/release/rollback, commit/push, database migrations, restarting or reconfiguring a service, anything in production, and anything with an **external side effect** (sending an email/message, posting to a shared channel, triggering CI, charging an API). "Reversible because there's a backup" still counts as gated.
+- **Propose, then yield the turn.** Do not bundle the mutating tool call in the same turn as the proposal. State the plan and stop, so the user can actually answer.
+- **Approval must be explicit and scoped.** "Sounds good" / "go ahead with that" approves *that* action. Silence, a thumbs-up to an earlier message, a question, or prior urgency ("fix it ASAP") are NOT approval, and are never standing authorisation for follow-on actions.
+- **Re-gate on change.** Approval of step 1 is not approval of steps 2–N if they are materially different or higher-impact. A new mutation, an escalation in blast radius, or any mutation *after a previous one failed* re-enters this gate.
+- **Deferred action is still gated.** Scheduling a cron job, spawning a background process, or starting a loop commits to future mutations — get approval for what they will do before starting them.
 - If the action is destructive or irreversible, say so plainly and confirm again.
 
 ### 6. Implement
@@ -91,7 +96,7 @@ Complete the phases in order. Do not enter Implementation without passing the Ap
 ## Mid-Task Direction Changes
 
 When the user says "actually, let's do it differently" while you are mid-build:
-- **STOP the in-flight work.** Do not finish the current approach "because it's nearly done".
+- **STOP immediately.** Halt in-flight work now — do not finish the current edit/command "because it's nearly done". STOP means stop, not "wrap up first".
 - Restate the new direction, surface the trade-off (adapt vs discard), and re-enter the loop.
 - Sunk work is a sunk cost. Carrying it forward to avoid "waste" produces a hybrid that satisfies no one.
 

@@ -28,8 +28,12 @@ markers (your persona, other notes) is preserved.
 
 | Skill | Triggers on | Adds |
 |-------|-------------|------|
-| `systematic-discipline:systematic-execution` | doing/building/fixing/running/deploying/deleting | the canonical align-first loop + approval gate |
+| `systematic-discipline:systematic-execution` | any assistant task — sending/posting/buying/booking/scheduling/changing devices/organising files/running/deploying/deleting (coding is one case, not the focus) | the canonical align-first loop + approval gate |
 | `systematic-discipline:systematic-self-improvement` | "create a skill", "remember this", "always do X", "automate this" | "is it worth it?" + "right mechanism? (skill vs hook vs memory vs cron vs SOUL)" + skill-authoring TDD |
+
+For multi-step or domain-specific work the skills hand off to Hermes-core skills (`plan`,
+`subagent-driven-development`, and — for code — `systematic-debugging`, `test-driven-development`,
+`requesting-code-review`). These ship with Hermes; this plugin does not bundle them.
 
 ## Install (per instance — once)
 

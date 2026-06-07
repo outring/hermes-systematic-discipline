@@ -1,0 +1,7 @@
+name: systematic-discipline
+version: "1.0.0"
+description: "Align-before-acting discipline for Hermes. Ships two skills (systematic-execution, systematic-self-improvement) and idempotently maintains an always-on directive block in SOUL.md so Hermes restates intent, clarifies, proposes a plan, and waits for approval before implementing — instead of jumping straight to action. The SOUL block is ensured at plugin load and on every new session (CLI + gateway); set SYSTEMATIC_DISCIPLINE_DISABLE=1 to leave SOUL.md untouched."
+author: "Vasya Aksyonov (outring)"
+license: MIT
+hooks:
+  - on_session_start
